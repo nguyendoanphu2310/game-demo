@@ -6,7 +6,10 @@
 > Written when: on those task-state transitions, in the same commit.
 > Routed from: `.ai/CONTEXT.md` § 0 (Spec-only and Implementation).
 
-**As of 2026-12-18:** no code yet. The repository holds only the AI-OS bootstrap (`CLAUDE.md`,
-vendored `AI-OS/` 1.4.0, `.ai/`, `docs/HOW_TO_USE.md`, PR template). No task in flight.
+**As of 2026-12-18:** first code: the API Gateway skeleton (`services/gateway`, Fastify 5 + TS) in a
+pnpm workspace (`services/*`, `packages/*`), one Dockerfile per deployable service, root
+`docker-compose.yml` (gateway only). Task 2026121801 — PLANNED, awaiting the Architect's plan approval; an implementation done ahead of approval sits on draft PR #3.
+Proposed verification gate (U-2, not yet confirmed): `pnpm install --frozen-lockfile && pnpm build && pnpm typecheck && pnpm test`.
 
-Next step: the Architect answers the unknowns in `.ai/CONTEXT.md` § 3 (stack, verification gate, scope).
+Next step: Architect reviews the PR and confirms pnpm + the layout; then the first backend service
+(auth?) and its infra (MySQL/Redis) join compose.
