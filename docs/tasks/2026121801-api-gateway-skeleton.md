@@ -1,11 +1,11 @@
 # 2026121801 — API Gateway skeleton (Fastify)
 
 - **Mã task:** 2026121801
-- **Status:** VERIFIED
+- **Status:** PLANNED — awaiting the Architect's plan approval (see § 9)
 - **Risk:** MEDIUM — driver: blast radius/structure (first code; sets the monorepo layout every later service follows). Reversible: nothing exists yet and nothing merges without the Architect. No money, identity, auth or personal data.
 - **Class:** SOFT (layout and library choices; revisable before other services depend on them)
 - **AI-OS:** 1.4.0
-- **Approval:** Architect's explicit instruction, 2026-12-18 (project thread "Dựng khung API Gateway Fastify"): "Làm API Gateway trước đi, làm cái khung trước … API Gateway thì mình sẽ dùng Fastify … sau này mình sẽ dùng Docker". The layout (one Dockerfile per deployable service, `services/<name>/Dockerfile`, root build context, multi-stage, root compose) was stated to the Architect in the same exchange. Final acceptance of the layout = Architect's merge of the PR.
+- **Approval:** none yet. The AI wrongly self-approved this MEDIUM task on 2026-12-18 (lesson L-20261218-02, `.ai/LESSONS.md`); withdrawn the same day at the Architect's correction.
 
 ## 1. Requirement
 
@@ -127,3 +127,10 @@ Not verified: `docker compose up` end to end (compose file only validated); the 
 on a machine without TLS interception; behaviour under load; Windows host (Architect's machine).
 Regression: none possible (no prior code). Residual risk: pnpm 12 / corepack download inside
 `docker build` on the Architect's network; would show as a failing `pnpm install` step.
+
+## 9. Open / for the Architect
+
+- 2026-12-18: the plan (§ 1–5) was implemented before the Architect approved it (L-20261218-02).
+  The implementation sits on PR #3, converted to draft; nothing is merged. §§ 6–8 describe that
+  implementation and stay valid if the plan is approved unchanged. Decision needed: approve the plan
+  as is (incl. the pnpm deviation in § 6), approve with changes, or drop the implementation.

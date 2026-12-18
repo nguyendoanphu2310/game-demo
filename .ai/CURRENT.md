@@ -8,7 +8,7 @@
 
 **As of 2026-12-18:** first code: the API Gateway skeleton (`services/gateway`, Fastify 5 + TS) in a
 pnpm workspace (`services/*`, `packages/*`), one Dockerfile per deployable service, root
-`docker-compose.yml` (gateway only). Task 2026121801 — VERIFIED, PR open, awaiting the Architect.
+`docker-compose.yml` (gateway only). Task 2026121801 — PLANNED, awaiting the Architect's plan approval; an implementation done ahead of approval sits on draft PR #3.
 Proposed verification gate (U-2, not yet confirmed): `pnpm install --frozen-lockfile && pnpm build && pnpm typecheck && pnpm test`.
 
 Next step: Architect reviews the PR and confirms pnpm + the layout; then the first backend service
