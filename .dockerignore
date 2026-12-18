@@ -1,0 +1,26 @@
+# Keep the build context small and free of secrets.
+.git/
+.github/
+node_modules/
+dist/
+build/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Docs and AI tooling are not part of any image
+docs/
+.ai/
+AI-OS/
+*.md
+CLAUDE.md
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
