@@ -6,7 +6,11 @@
 > Written when: on those task-state transitions, in the same commit.
 > Routed from: `.ai/CONTEXT.md` § 0 (Spec-only and Implementation).
 
-**As of 2026-12-18:** no code yet. The repository holds only the AI-OS bootstrap (`CLAUDE.md`,
-vendored `AI-OS/` 1.4.0, `.ai/`, `docs/HOW_TO_USE.md`, PR template). No task in flight.
+**As of 2026-12-18 (local working tree, uncommitted):** pnpm workspace `src/*` (`pnpm-workspace.yaml`,
+one root `pnpm-lock.yaml`). `src/shared` (`@game/shared`) holds the MySQL (mysql2), Redis (ioredis) and
+RabbitMQ (rabbitmq-client) connectors. `src/app_gateway` is a Fastify skeleton; `game_server`,
+`match_maker`, `support_worker`, `game` are placeholders.
 
-Next step: the Architect answers the unknowns in `.ai/CONTEXT.md` § 3 (stack, verification gate, scope).
+In flight: task 2026121802 (shared connectors) — IMPLEMENTED, awaiting a run on the device and review.
+
+Next step: the Architect answers the unknowns in `.ai/CONTEXT.md` § 3 (verification gate, scope).

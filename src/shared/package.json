@@ -1,0 +1,46 @@
+{
+  "name": "@game/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared backend infrastructure for game-demo services: MySQL, Redis and RabbitMQ connectors.",
+  "exports": {
+    "./infra/mysql": {
+      "types": "./dist/infra/dataConnector/mysqlConnector.d.ts",
+      "default": "./dist/infra/dataConnector/mysqlConnector.js"
+    },
+    "./infra/redis": {
+      "types": "./dist/infra/dataConnector/redisConnector.d.ts",
+      "default": "./dist/infra/dataConnector/redisConnector.js"
+    },
+    "./infra/rabbit": {
+      "types": "./dist/infra/dataConnector/rabbitConnector.d.ts",
+      "default": "./dist/infra/dataConnector/rabbitConnector.js"
+    },
+    "./infra/types": {
+      "types": "./dist/infra/dataConnector/types.d.ts",
+      "default": "./dist/infra/dataConnector/types.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:int": "node --test \"dist/test/*.int.test.js\""
+  },
+  "keywords": [],
+  "author": "Takan",
+  "license": "ISC",
+  "packageManager": "pnpm@10.33.0",
+  "dependencies": {
+    "ioredis": "^6.2.0",
+    "mysql2": "^3.27.0",
+    "rabbitmq-client": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}
