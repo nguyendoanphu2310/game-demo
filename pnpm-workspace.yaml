@@ -1,0 +1,12 @@
+packages:
+  - services/*
+  - packages/*
+
+# Required by `pnpm deploy`: each service image gets its own pruned node_modules,
+# with shared workspace packages copied in rather than symlinked.
+injectWorkspacePackages: true
+
+# Dependency install scripts are denied unless listed true here.
+# esbuild (via tsx, dev only) works from its prebuilt platform package without its postinstall.
+allowBuilds:
+  esbuild: false

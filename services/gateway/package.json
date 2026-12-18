@@ -1,0 +1,33 @@
+{
+  "name": "@game-demo/gateway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API Gateway: the single HTTP entry point. Routes /api/<service>/* to backend services.",
+  "type": "module",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/http-proxy": "^11.7.2",
+    "@fastify/rate-limit": "^11.3.0",
+    "fastify": "^5.12.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.0"
+  },
+  "files": [
+    "dist"
+  ]
+}
