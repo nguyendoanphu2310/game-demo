@@ -61,7 +61,7 @@ into `DECISIONS.md` (if locked) and its row here is deleted.
 | Document | Status |
 |---|---|
 | `CONTEXT.md` | This file. |
-| `CURRENT.md` | Exists — "no code yet". |
+| `CURRENT.md` | Exists. |
 | `INVARIANTS.md`, `DECISIONS.md`, `BOUNDARIES.md` | Exist as dated declared-empty lines (`project-structure.md` § 2). |
 | `ARCHITECTURE.md`, `SYSTEM_MAP.md`, `PROJECT_MAP.md`, `CONSTRAINTS.md` | Absent: no code to describe. Created when the first code lands and something verified fills them. |
 | `REQUIREMENTS.md` | Absent: product intent not stated yet (U-3). Architect writes it. |
