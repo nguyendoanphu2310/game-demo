@@ -13,7 +13,10 @@
   "license": "ISC",
   "packageManager": "pnpm@10.33.0",
   "dependencies": {
-    "fastify": "^5.12.10",
-    "@game/shared": "workspace:*"
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@game/shared": "workspace:*",
+    "fastify": "^5.12.10"
   }
 }
