@@ -1,0 +1,19 @@
+@url = http://localhost:3000
+
+### auth
+POST {{url}}/auth/sign_in
+Content-Type: application/json
+
+{
+  "un": 3333,
+  "pass": 1233
+}
+
+### profile
+GET {{url}}/profile
+Content-Type: application/json
+
+{
+  "un": "dev",
+  "pass": "admin"
+}
