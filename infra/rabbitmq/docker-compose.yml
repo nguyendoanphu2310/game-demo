@@ -1,0 +1,33 @@
+# Coolify > tank-demo > RabbitMQ (Service) > Edit Compose File (paste this whole file)
+# Written by AI (Claude), based on Coolify's RabbitMQ template, 2026-12-17.
+#
+# Differs from the live compose of 2026-12-17 on purpose (see infra/README.md):
+#   - removed SERVICE_URL_RABBITMQ_15672: no public domain for the Management UI
+#   - removed ports '${PORT}:5672': AMQP stays on the Docker network, apps use the Internal URL
+# The content of 20-tank.conf below must stay identical to infra/rabbitmq/conf.d/20-tank.conf.
+services:
+  rabbitmq:
+    image: 'rabbitmq:4-management'
+    hostname: rabbitmq            # fixed: data is stored per node name, a new hostname looks like lost queues
+    environment:
+      - RABBITMQ_DEFAULT_USER=$SERVICE_USER_RABBITMQ
+      - RABBITMQ_DEFAULT_PASS=$SERVICE_PASSWORD_RABBITMQ
+    volumes:
+      - 'rabbitmq-data:/var/lib/rabbitmq/'
+      - type: bind
+        source: ./20-tank.conf
+        target: /etc/rabbitmq/conf.d/20-tank.conf
+        content: |
+          vm_memory_high_watermark.absolute = 384MiB
+          disk_free_limit.absolute = 2GB
+    healthcheck:
+      test: 'rabbitmq-diagnostics -q check_port_connectivity'
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512m
